@@ -1,3 +1,4 @@
+local steam_fuel = require("scripts.steam_fuel")
 
 -- todo:
 -- REACTOR_ENTITY_NAME
@@ -475,7 +476,7 @@ function remove_reactor(event)
                         }
                         steam.operable = false 
                         steam.destructible = false 
-                        steam.get_fuel_inventory().insert({name="solid-fuel", count=50}) -- at 1 watt, this is enough fuel to run for 39 years, should suffice
+                        steam_fuel.top_up(steam)
                         steam.set_fluid(1, {name="water", amount=1}) -- water for dummy steam puff recipe
                         steam.disabled_by_script = false -- start active - it's always active
                     end
@@ -646,7 +647,7 @@ function add_cooling_tower(tower)
   }
   steam.operable = false -- disable opening the happy cloud maker's GUI
   steam.destructible = false -- it can't be destroyed (we remove it when the cooling tower dies)
-  steam.get_fuel_inventory().insert({name="solid-fuel", count=50}) -- at 1 watt, this is enough fuel to run for 39 years, should suffice
+  steam_fuel.top_up(steam)
   steam.set_fluid(1, {name="water", amount=1}) -- water for dummy steam puff recipe
   steam.disabled_by_script = true -- start inactive
   table.insert(storage.towers,

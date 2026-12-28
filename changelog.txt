@@ -1,4 +1,10 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.1.4
+Date: 2026-12-26
+  Bugfixes:
+    - Refill hidden cooling tower and reactor ruin burners on installation, configuration changes and every minute of game time to prevent persistent missing fuel warnings.
+
+---------------------------------------------------------------------------------------------------
 Version: 2.1.3
 Date: 2026-11-05
   Bugfixes:

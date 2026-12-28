@@ -1,3 +1,4 @@
+local steam_fuel = require("scripts.steam_fuel")
 local adoption={}
 
 local function find(surface,name,position,force)
@@ -55,6 +56,7 @@ function adoption.scan()
             end
         end
     end
+    steam_fuel.refill_all()
     if count>0 then
         init_heat_pipes();update_heatnet()
         log("RRR direct adoption: "..count.." reactors stopped and awaiting acknowledgement")
